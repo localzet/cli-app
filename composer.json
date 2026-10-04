@@ -1,0 +1,26 @@
+{
+  "name": "zorin/cli-app",
+  "description": "CLI application framework based on Localzet Console",
+  "type": "project",
+  "license": "AGPL-3.0-or-later",
+  "authors": [
+    {
+      "role": "Developer",
+      "name": "Ivan Zorin",
+      "email": "ivan@zorin.cloud",
+      "homepage": "https://github.com/localzet"
+    }
+  ],
+  "support": {
+    "email": "support@localzet.com",
+    "source": "https://github.com/localzet/cli-app"
+  },
+  "autoload": {
+    "psr-4": {
+      "CLI\\Commands": "commands"
+    }
+  },
+  "require": {
+    "localzet/console": ">=1.1"
+  }
+}
