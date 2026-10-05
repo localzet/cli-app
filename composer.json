@@ -17,10 +17,11 @@
   },
   "autoload": {
     "psr-4": {
-      "CLI\\Commands": "commands"
+      "CLI\\Commands\\": "commands/"
     }
   },
   "require": {
-    "localzet/console": ">=1.1"
+    "localzet/console": "^1.1",
+    "php": ">=8.2"
   }
 }

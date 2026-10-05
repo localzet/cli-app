@@ -1,14 +1,15 @@
 #!/usr/bin/env php
 <?php declare(strict_types=1);
 
-$is_phar = fn(): bool => class_exists(Phar::class, false) && Phar::running();
-if (!$is_phar) chdir(__DIR__);
-
-$i = Composer\InstalledVersions::getRootPackage()['install_path'] ?? null;
-define('BASE_PATH', str_starts_with($i, 'phar://') ? dirname(Phar::running(false)) : realpath($i) ?? dirname(__DIR__));
-define('RUN_PATH', $is_phar ? dirname(Phar::running(false)) : getcwd());
-
 require_once __DIR__ . '/vendor/autoload.php';
+
+$isPhar = class_exists(Phar::class, false) && Phar::running(false) !== '';
+$installPath = Composer\InstalledVersions::getRootPackage()['install_path'] ?? __DIR__;
+define('BASE_PATH', $isPhar ? dirname(Phar::running(false)) : (realpath($installPath) ?: __DIR__));
+define('RUN_PATH', $isPhar ? dirname(Phar::running(false)) : __DIR__);
+if (!$isPhar) {
+    chdir(__DIR__);
+}
 
 $ac = [];
 $d = BASE_PATH . '/config';
@@ -20,4 +21,7 @@ if (is_dir($d)) foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIte
 }
 
 $cli = new localzet\Console($ac);
+if (is_dir(BASE_PATH . '/commands')) {
+    $cli->installCommands(BASE_PATH . '/commands', 'CLI\\Commands');
+}
 $cli->run();
