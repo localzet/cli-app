@@ -9,3 +9,7 @@ PHP >=8.2. `composer install --no-interaction`, `php master.php list`. Конф�
 ## Статус
 
 Закрытый проект. [Ревизия и дальнейшие задачи](MAINTENANCE.ru.md). Существующие лицензии и сторонние уведомления сохранены.
+
+## Авторство
+
+Сопровождающий собственных изменений: **Ivan Zorin (localzet)** — <creator@localzet.com> · https://www.localzet.com. Copyright © 2026 Localzet Group. Исходное авторство и лицензии сторонних компонентов сохраняются. См. [AUTHORS](.github/AUTHORS.md).
